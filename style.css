@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter";
+}
+
+.container {
+    height: 100vh;
+    display: grid;
+    grid-template-columns: auto 4fr;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 
+    "side-bar header"
+    "side-bar content";
+}
+
+.side-bar {
+    color: white;
+    font-weight: bold;
+    background-color: mediumslateblue;
+    grid-area: side-bar;
+    display: grid;
+    align-content: start;   
+    gap: 2em; 
+}
+
+.logo {
+    padding: 8px 0 0 8px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.side-bar ul {
+    padding: 0 4em 1em 1em;
+    display: flex;
+    align-items: end;
+    gap: 1em;
+    font-size: 16px;
+}
+
+.header {    
+    grid-area: header;
+    display: grid;
+    grid-template-rows: auto;
+    grid-template-columns: 1fr auto;
+    box-shadow: 0px 10px 10px -10px rgba(0, 0, 0, 0.5);
+    z-index: 1;
+}
+
+.content {
+    background-color: #e2e5f0;
+    grid-area: content;
+    display: grid;
+    padding: 1em;
+    grid-template-columns: 1fr auto;
+    grid-template-areas: 
+    "projects announcements"
+    "projects trending";
+}
+
+.content .projects {
+    grid-area: projects;
+    padding: 16px;
+    display: grid;
+}
+.content .projects .title {
+    font-weight: 600;
+    font-size: 18px;
+    padding-bottom: 1em;
+    
+}
+.content .projects .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 2em;
+}
+
+.cards .card {
+    border-left: 8px solid palevioletred;
+    display: flex;
+    flex-direction: column; 
+    background-color: white;
+    border-radius: 8px;
+    padding: 1em;
+}
+.cards .card .title {
+    font-weight: bold;
+    font-size: 18px;
+}
+.cards .card .content {
+    font-size: 14px;
+    background-color: white;
+    padding: 0.5em 0 2em 0;
+}
+.cards .card .buttons {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-end;
+    gap: 1em;
+}
+.cards .card .buttons button {
+    border: none;
+    background-color: transparent;
+}
+.cards * .buttons img {
+    width: 24px;
+}
+
+.content .announcements {
+    background-color: blue;
+}
+.content .trending {
+    background-color: green;
+}
+
+.search{
+    position: sticky;
+    background-color: white;
+    top: 0;
+    padding: 1em 2em;
+    display: flex;
+    gap: 1em;
+}
+.search input {
+    border-radius: 1em;
+    border: none;
+    background-color: #e2e5f0;
+    width: 40%;
+    padding: 0 1em;
+    transition: width 500ms ease;
+}
+.search input:focus {
+    width: 100%;
+    outline: solid mediumslateblue;
+}
+
+.user {
+    position: sticky;
+    top: 0;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    gap: 2rem;
+    padding: 1em 4em;
+}
+
+.user #profile-picture {
+    width: 36px;
+    height: 36px;
+    border-radius: 100%;
+}
+
+.greeting{
+    display: flex;
+    align-items: center;
+    gap: 1em;
+    padding: 1em 2em;
+}
+.greeting #profile-picture{
+    width: 64px;
+    height: 64px;
+    border-radius: 100%;
+    flex-shrink: 0;
+    flex-grow: 0;
+}
+.greeting .message {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.message .span1 {
+    font-weight: bold;
+    font-size: 12px;
+}
+.message .span2 {
+    font-weight: bold;
+    font-size: 24px;
+}
+
+.header .buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    margin: 0 3em;
+}
+
+.header .buttons button{
+    width: 8em;
+    height: 3em;
+    border: none;
+    color: white;
+    background-color: mediumslateblue;
+    border-radius: 4em;
+    font-weight: bold;   
+}
